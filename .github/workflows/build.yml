@@ -1,0 +1,28 @@
+name: Build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+      - run: |
+          cat > API_KEYS <<EOF
+          APP_ID = ${{ secrets.APP_ID }}
+          APP_HASH = ${{ secrets.APP_HASH }}
+          MAPS_V2_API = ${{ secrets.MAPS_V2_API }}
+          SIGNING_KEY_PASSWORD = ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_KEY_ALIAS = ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_STORE_PASSWORD = ${{ secrets.SIGNING_KEY_STORE_PASSWORD }}
+          EOF
+          mkdir -p TMessagesProj/config
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > TMessagesProj/config/release.keystore
+      - run: ./gradlew assembleAfatRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: TMessagesProj/build/outputs/apk/**/*.apk
