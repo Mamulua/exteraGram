@@ -22,7 +22,7 @@ jobs:
           SIGNING_KEY_STORE_PASSWORD = ${{ secrets.SIGNING_KEY_STORE_PASSWORD }}
           EOF
           mkdir -p TMessagesProj/config
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > TMessagesProj/config/release.keystore
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > TMessagesProj/config/exteraGram.jks
       - run: ./gradlew assembleFullAfatRelease
       - uses: actions/upload-artifact@v4
         with:
