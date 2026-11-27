@@ -15,7 +15,7 @@ jobs:
       - run: |
           cat > API_KEYS <<EOF
           APP_ID = ${{ secrets.APP_ID }}
-          APP_HASH = ${{ secrets.APP_HASH }}
+          APP_HASH = "${{ secrets.APP_HASH }}"
           MAPS_V2_API = ${{ secrets.MAPS_V2_API }}
           SIGNING_KEY_PASSWORD = ${{ secrets.SIGNING_KEY_PASSWORD }}
           SIGNING_KEY_ALIAS = ${{ secrets.SIGNING_KEY_ALIAS }}
