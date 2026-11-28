@@ -24,6 +24,9 @@ jobs:
           mkdir -p TMessagesProj/config
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > TMessagesProj/config/exteraGram.jks
       - run: ./gradlew assembleFullAfatRelease
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         with:
           name: apk
